@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+</head>
+<body>
+    <h2>Crear Cuenta</h2>
+
+    <form id="registerForm">
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required><br><br>
+
+        <label>Correo:</label>
+        <input type="email" id="email" required><br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" id="password" required><br><br>
+
+        <button type="submit">Registrar</button>
+    </form>
+
+    <p id="resultado" style="color: green;"></p>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function(e){
+            e.preventDefault();
+
+            const data = {
+                nombre: document.getElementById("nombre").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            };
+
+            const resp = await fetch("/register", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+
+            const json = await resp.json();
+            document.getElementById("resultado").innerText = json.mensaje || json.error;
+        });
+    </script>
+
+</body>
+</html>
